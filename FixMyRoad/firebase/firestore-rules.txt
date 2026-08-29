@@ -1,0 +1,44 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ==========================================
+    // Helper Functions
+    // ==========================================
+
+    // Check if the user is authenticated AND has the custom claim 'admin: true'
+    function isAdmin() {
+      return request.auth != null && request.auth.token.admin == true;
+    }
+
+    // Optional validation: Ensure new citizen reports start with 'Reported' status
+    function isValidNewReport() {
+      let data = request.resource.data;
+      return data.status == 'Reported' || !('status' in data);
+    }
+
+    // ==========================================
+    // 'reports' Collection Rules
+    // ==========================================
+    match /reports/{reportId} {
+
+      // 1. READ: Anyone (citizens & public) can view reported potholes on the map
+      allow read: if true;
+
+      // 2. CREATE: Any citizen can submit a new pothole report
+      allow create: if isValidNewReport();
+
+      // 3. UPDATE: Only verified Admins can change status or edit reports
+      allow update: if isAdmin();
+
+      // 4. DELETE: Only verified Admins can delete reports
+      allow delete: if isAdmin();
+    }
+
+    // Default deny: Block any unexpected collection access
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
