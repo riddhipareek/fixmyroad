@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FixMyRoad - Admin Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dashboard-body">
+    <!-- Dashboard Layout Wrapper -->
+    <div class="dashboard-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="dashboard-sidebar">
+            <div class="sidebar-brand">
+                <i class="fa-solid fa-road-circle-exclamation"></i>
+                <span>FixMyRoad</span>
+            </div>
+            
+            <nav class="sidebar-menu">
+                <a href="admin-dashboard.html" class="sidebar-link active">
+                    <i class="fa-solid fa-chart-pie"></i> Manage Reports
+                </a>
+                <a href="citizen.html" class="sidebar-link" target="_blank">
+                    <i class="fa-solid fa-map-location-dot"></i> Live Public Map
+                </a>
+                <a href="report.html" class="sidebar-link" target="_blank">
+                    <i class="fa-solid fa-plus-circle"></i> Create Report
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="admin-profile-info">
+                    <i class="fa-solid fa-user-shield"></i>
+                    <span id="adminUserDisplay">Admin</span>
+                </div>
+                <button id="adminLogoutBtn" class="btn-logout" title="Sign Out">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Dashboard Content -->
+        <main class="dashboard-main">
+            <!-- Top Bar -->
+            <header class="dashboard-topbar">
+                <div>
+                    <h1 class="dashboard-title">Pothole Management Dashboard</h1>
+                    <p class="dashboard-subtitle">Monitor, verify, and update submitted civic road repair requests.</p>
+                </div>
+            </header>
+
+            <!-- Status Alert Banner -->
+            <div id="dashboardAlert" class="dashboard-alert" style="display: none;" role="alert"></div>
+
+            <!-- Summary KPI Cards -->
+            <section class="kpi-grid">
+                <div class="kpi-card card-total">
+                    <div class="kpi-content">
+                        <span class="kpi-label">Total Submissions</span>
+                        <h2 class="kpi-count" id="statTotal">0</h2>
+                    </div>
+                    <div class="kpi-icon"><i class="fa-solid fa-list-check"></i></div>
+                </div>
+
+                <div class="kpi-card card-reported">
+                    <div class="kpi-content">
+                        <span class="kpi-label">Reported</span>
+                        <h2 class="kpi-count" id="statReported">0</h2>
+                    </div>
+                    <div class="kpi-icon"><i class="fa-solid fa-clock"></i></div>
+                </div>
+
+                <div class="kpi-card card-verified">
+                    <div class="kpi-content">
+                        <span class="kpi-label">Verified</span>
+                        <h2 class="kpi-count" id="statVerified">0</h2>
+                    </div>
+                    <div class="kpi-icon"><i class="fa-solid fa-clipboard-check"></i></div>
+                </div>
+
+                <div class="kpi-card card-inprogress">
+                    <div class="kpi-content">
+                        <span class="kpi-label">In Progress</span>
+                        <h2 class="kpi-count" id="statInProgress">0</h2>
+                    </div>
+                    <div class="kpi-icon"><i class="fa-solid fa-person-digging"></i></div>
+                </div>
+
+                <div class="kpi-card card-fixed">
+                    <div class="kpi-content">
+                        <span class="kpi-label">Fixed</span>
+                        <h2 class="kpi-count" id="statFixed">0</h2>
+                    </div>
+                    <div class="kpi-icon"><i class="fa-solid fa-circle-check"></i></div>
+                </div>
+            </section>
+
+            <!-- Reports Management Table Container -->
+            <section class="table-section">
+                <div class="table-header-controls">
+                    <h3 class="table-section-title">Submitted Pothole Reports</h3>
+                    <div class="filter-group">
+                        <label for="statusFilter" class="filter-label">Filter Status:</label>
+                        <select id="statusFilter" class="form-control filter-select">
+                            <option value="ALL">All Reports</option>
+                            <option value="Reported">Reported</option>
+                            <option value="Verified">Verified</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Fixed">Fixed</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="reports-table">
+                        <thead>
+                            <tr>
+                                <th>Photo</th>
+                                <th>Report ID</th>
+                                <th>Description</th>
+                                <th>Location</th>
+                                <th>Date Reported</th>
+                                <th>Current Status</th>
+                                <th>Update Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reportsTableBody">
+                            <!-- Dynamic Content populated by js/admin.js -->
+                            <tr class="placeholder-row">
+                                <td colspan="7" class="text-center">Loading pothole reports...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Admin Dashboard Logic -->
+    <script src="js/admin.js"></script>
+</body>
+</html>
