@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+package-lock.json
+# Environment variables & secrets
+.env
+*.env
+service-account*.json
+firebase-key.json
+# Operating System Files
+.DS_Store
+Thumbs.db
+# IDE & Editor files
+.vscode/
+.idea/
+*.log
