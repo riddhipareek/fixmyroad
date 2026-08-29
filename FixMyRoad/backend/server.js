@@ -1,5 +1,5 @@
 // ==========================================
-// FixMyRoad - Main Express Server Entry Point
+// FixMyRoad - Main Express Server
 // File: backend/server.js
 // ==========================================
 
@@ -7,33 +7,33 @@ const express = require('express');
 const cors = require('cors');
 require('dotenv').config();
 
-// Import modular routes
+// Import modular routes for pothole reports
 const reportsRoutes = require('./routes/reports');
 
-// Initialize the Express application
+// Initialize Express application
 const app = express();
 
-// Set the server port (from environment variable or fallback to 3000)
+// Configure Port (from environment variable or default to 3000)
 const PORT = process.env.PORT || 3000;
 
 // ==========================================
 // Middleware Configuration
 // ==========================================
 
-// 1. Enable CORS for frontend-to-backend communication
+// Enable CORS so the frontend can communicate with the backend during development
 app.use(cors());
 
-// 2. Enable built-in JSON request body parser
+// Enable JSON request body parsing
 app.use(express.json());
 
-// 3. Enable URL-encoded request body parser (for standard form submissions)
+// Enable URL-encoded request body parsing (for form data)
 app.use(express.urlencoded({ extended: true }));
 
 // ==========================================
-// API Endpoints / Routes
+// API Routes
 // ==========================================
 
-// Simple Health Check Endpoint
+// Health check endpoint to verify API is running
 app.get('/', (req, res) => {
   res.status(200).json({
     success: true,
@@ -42,14 +42,14 @@ app.get('/', (req, res) => {
   });
 });
 
-// Mount the Pothole Reports API routes
+// Mount the reports API routes under /api/reports
 app.use('/api/reports', reportsRoutes);
 
 // ==========================================
 // Error Handling Middleware
 // ==========================================
 
-// Handle 404 (Route Not Found)
+// 404 Handler for undefined routes
 app.use((req, res, next) => {
   res.status(404).json({
     success: false,
@@ -57,7 +57,7 @@ app.use((req, res, next) => {
   });
 });
 
-// Global Error Handler for unexpected server errors
+// Global Error Handler for unexpected server issues
 app.use((err, req, res, next) => {
   console.error('Server Error:', err.stack || err.message);
   res.status(err.status || 500).json({
@@ -72,7 +72,7 @@ app.use((err, req, res, next) => {
 app.listen(PORT, () => {
   console.log(`========================================`);
   console.log(`🚀 FixMyRoad Server is running on port ${PORT}`);
-  console.log(`📡 Health check: http://localhost:${PORT}/`);
+  console.log(`📡 Health Check: http://localhost:${PORT}/`);
   console.log(`🛣️  Reports API:  http://localhost:${PORT}/api/reports`);
   console.log(`========================================`);
 });
